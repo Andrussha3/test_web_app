@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Корзина{% endblock %}
+{% block content %}
+<h1>Корзина</h1>
+
+{% if items %}
+  <table class="table cart-table">
+    <thead>
+      <tr>
+        <th>Товар</th>
+        <th>Цена</th>
+        <th>Количество</th>
+        <th>Сумма</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for entry in items %}
+      <tr data-cart-item>
+        <td>
+          <a href="{{ url_for('product_detail', product_id=entry.product.id) }}">{{ entry.product.name }}</a>
+        </td>
+        <td>{{ entry.product.price | money }} ₽</td>
+        <td>
+          <form method="post" action="{{ url_for('update_cart') }}" class="inline qty-form">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="product_id" value="{{ entry.product.id }}">
+            <input type="number" name="quantity" value="{{ entry.qty }}"
+                   min="0" max="{{ entry.product.stock }}" class="qty-input">
+            <button type="submit" class="btn small">Обновить</button>
+          </form>
+        </td>
+        <td>{{ entry.line_total | money }} ₽</td>
+        <td>
+          <form method="post" action="{{ url_for('remove_from_cart') }}" class="inline">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="product_id" value="{{ entry.product.id }}">
+            <button type="submit" class="btn small danger">Удалить</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+  <p class="cart-total">Итого: <strong>{{ total | money }} ₽</strong></p>
+
+  <form method="post" action="{{ url_for('checkout') }}">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn primary">Оформить заказ</button>
+  </form>
+{% else %}
+  <p>Ваша корзина пуста. <a href="{{ url_for('index') }}">Перейти в каталог</a>.</p>
+{% endif %}
+{% endblock %}

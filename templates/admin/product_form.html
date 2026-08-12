@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Редактирование товара' if product else 'Новый товар' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Редактирование товара' if product else 'Новый товар' }}</h1>
+
+<form method="post" class="form">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <div class="form-row">
+    <label>Название *</label>
+    <input type="text" name="name" value="{{ product.name if product else '' }}" required>
+  </div>
+  <div class="form-row">
+    <label>Категория</label>
+    <select name="category_id">
+      <option value="">Без категории</option>
+      {% for c in categories %}
+        <option value="{{ c.id }}" {% if product and product.category_id == c.id %}selected{% endif %}>
+          {{ c.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-row">
+    <label>Цена, ₽ *</label>
+    <input type="number" step="0.01" min="0.01" name="price"
+           value="{{ product.price if product else '' }}" required>
+  </div>
+  <div class="form-row">
+    <label>Количество на складе *</label>
+    <input type="number" step="1" min="0" name="stock"
+           value="{{ product.stock if product else '0' }}" required>
+  </div>
+  <div class="form-row">
+    <label>Описание</label>
+    <textarea name="description" rows="4">{{ product.description if product else '' }}</textarea>
+  </div>
+  <div class="form-row">
+    <label>URL изображения</label>
+    <input type="url" name="image_url" value="{{ product.image_url if product else '' }}">
+  </div>
+  <div class="form-row checkbox-row">
+    <label>
+      <input type="checkbox" name="is_active"
+             {% if not product or product.is_active %}checked{% endif %}>
+      Товар активен (отображается в каталоге)
+    </label>
+  </div>
+  <button type="submit" class="btn primary">Сохранить</button>
+  <a class="btn" href="{{ url_for('admin_products') }}">Отмена</a>
+</form>
+{% endblock %}

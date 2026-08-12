@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Админ-панель{% endblock %}
+{% block content %}
+<h1>Админ-панель</h1>
+
+<div class="admin-nav">
+  <a href="{{ url_for('admin_dashboard') }}">Дашборд</a>
+  <a href="{{ url_for('admin_products') }}">Товары</a>
+  <a href="{{ url_for('admin_orders') }}">Заказы</a>
+  <a href="{{ url_for('admin_users') }}">Пользователи</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><span class="stat-value">{{ stats.products }}</span><span class="stat-label">Товаров</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.orders }}</span><span class="stat-label">Заказов</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.users }}</span><span class="stat-label">Пользователей</span></div>
+  <div class="stat"><span class="stat-value">{{ stats.revenue | money }} ₽</span><span class="stat-label">Выручка</span></div>
+</div>
+
+<h2>Последние заказы</h2>
+<table class="table">
+  <thead>
+    <tr><th>№</th><th>Дата</th><th>Покупатель</th><th>Сумма</th><th>Статус</th></tr>
+  </thead>
+  <tbody>
+  {% for order in recent_orders %}
+    <tr>
+      <td>#{{ order.id }}</td>
+      <td>{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+      <td>{{ order.user.username }}</td>
+      <td>{{ order.total | money }} ₽</td>
+      <td><span class="status status-{{ order.status }}">{{ order.status }}</span></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">Заказов пока нет.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

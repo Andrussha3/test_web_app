@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1>Вход</h1>
+
+<form method="post" action="{{ url_for('login') }}" class="form">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <div class="form-row">
+    <label>Имя пользователя или e-mail</label>
+    <input type="text" name="username" value="{{ username or '' }}" required>
+  </div>
+  <div class="form-row">
+    <label>Пароль</label>
+    <input type="password" name="password" required>
+  </div>
+  <button type="submit" class="btn primary">Войти</button>
+</form>
+
+<p class="muted">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрируйтесь</a></p>
+<p class="muted">Демо-доступы: <code>user / user123</code> и <code>admin / admin123</code></p>
+{% endblock %}

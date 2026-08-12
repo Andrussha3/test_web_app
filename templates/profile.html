@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Профиль{% endblock %}
+{% block content %}
+<h1>Профиль</h1>
+
+<div class="card profile-card">
+  <table class="table">
+    <tbody>
+      <tr><th>Имя пользователя</th><td>{{ user.username }}</td></tr>
+      <tr><th>E-mail</th><td>{{ user.email }}</td></tr>
+      <tr><th>Роль</th><td>{{ 'Администратор' if user.is_admin else 'Пользователь' }}</td></tr>
+      <tr><th>Дата регистрации</th><td>{{ user.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>
+      <tr><th>Всего заказов</th><td>{{ user.orders | length }}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Смена пароля</h2>
+<form method="post" action="{{ url_for('profile') }}" class="form">
+  <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+  <div class="form-row">
+    <label>Текущий пароль</label>
+    <input type="password" name="current_password" required>
+  </div>
+  <div class="form-row">
+    <label>Новый пароль (минимум 8 символов)</label>
+    <input type="password" name="new_password" required>
+  </div>
+  <div class="form-row">
+    <label>Повторите новый пароль</label>
+    <input type="password" name="confirm" required>
+  </div>
+  <button type="submit" class="btn primary">Сменить пароль</button>
+</form>
+{% endblock %}

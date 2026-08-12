@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Заказы{% endblock %}
+{% block content %}
+<div class="admin-nav">
+  <a href="{{ url_for('admin_dashboard') }}">Дашборд</a>
+  <a href="{{ url_for('admin_products') }}">Товары</a>
+  <a href="{{ url_for('admin_orders') }}">Заказы</a>
+  <a href="{{ url_for('admin_users') }}">Пользователи</a>
+</div>
+
+<h1>Все заказы</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>№</th>
+      <th>Дата</th>
+      <th>Покупатель</th>
+      <th>Сумма</th>
+      <th>Статус</th>
+      <th>Сменить статус</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for order in orders %}
+    <tr>
+      <td><a href="{{ url_for('order_detail', order_id=order.id) }}">#{{ order.id }}</a></td>
+      <td>{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+      <td>{{ order.user.username }}</td>
+      <td>{{ order.total | money }} ₽</td>
+      <td><span class="status status-{{ order.status }}">{{ order.status }}</span></td>
+      <td>
+        <form method="post" action="{{ url_for('admin_order_status', order_id=order.id) }}" class="inline">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <select name="status">
+            {% for status in statuses %}
+              <option value="{{ status }}" {% if status == order.status %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn small">OK</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">Заказов пока нет.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

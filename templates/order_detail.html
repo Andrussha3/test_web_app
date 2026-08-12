@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Заказ #{{ order.id }}{% endblock %}
+{% block content %}
+<h1>Заказ #{{ order.id }}</h1>
+
+<div class="card">
+  <table class="table">
+    <tbody>
+      <tr><th>Дата</th><td>{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>
+      <tr><th>Покупатель</th><td>{{ order.user.username }} ({{ order.user.email }})</td></tr>
+      <tr><th>Статус</th><td><span class="status status-{{ order.status }}">{{ order.status }}</span></td></tr>
+      <tr><th>Итого</th><td><strong>{{ order.total | money }} ₽</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Состав заказа</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Товар</th>
+      <th>Цена за шт.</th>
+      <th>Кол-во</th>
+      <th>Сумма</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for item in order.items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td>{{ item.price | money }} ₽</td>
+      <td>{{ item.quantity }}</td>
+      <td>{{ (item.price * item.quantity) | money }} ₽</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<p><a href="{{ url_for('orders') }}">← К списку заказов</a></p>
+{% endblock %}

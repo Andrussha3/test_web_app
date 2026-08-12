@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<div class="admin-nav">
+  <a href="{{ url_for('admin_dashboard') }}">Дашборд</a>
+  <a href="{{ url_for('admin_products') }}">Товары</a>
+  <a href="{{ url_for('admin_orders') }}">Заказы</a>
+  <a href="{{ url_for('admin_users') }}">Пользователи</a>
+</div>
+
+<h1>Пользователи</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Имя</th>
+      <th>E-mail</th>
+      <th>Роль</th>
+      <th>Заказов</th>
+      <th>Дата регистрации</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ 'Админ' if u.is_admin else 'Пользователь' }}</td>
+      <td>{{ u.orders | length }}</td>
+      <td>{{ u.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
